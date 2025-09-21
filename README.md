@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Preparcial 1  - Silvana Echeverry Monsalve 202310470
 
-## Getting Started
+# En api/authors
+1. En route.ts establezco mi API, ademas tengo el endpoint a GET que lista todos los autores y POST que me sube los autores. 
+2. [id] -> route.ts hago los otros llamados a las funciones CRUD ya especificas a solo un autor (por eso el id) y lo establezco como otro endpoint a delete (elimina un autor) GET (me da un autor), y PUT (me edita solo un autor)
 
-First, run the development server:
+# home 
+en home creo mis dos rutas principales authors y crear 
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## authors
+_componentes: en authorsgrids establezco toda mi logica, hago el llamado a la api y la renderizo. ademas tengo la logica de eliminar al autor, y muestra la pagina "principal" donde veo a los autores y pues puedo editarlos o eliminarlos, es la principal porque ahi llamo a la API
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+[id] -> page.tsx aqui manejo la pagina para editar a mis autores
+1. guardo los estados de los autores que estoy editando (siempre se actualiza y guarda una copia )
+2. cargo los datos con use effect
+3. llama a la api para hacer el PUT 
+4. y luego llena el formulario de nuevo 
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+# crear 
+aqui manejo el formulario 
+1. en el esquema de validación verifico todos los datos, Si algo no cumple las reglas, Zod genera un error con el mensaje que puse
+2. type FormFields = z.infer<typeof schema>; : Convierte el esquema de Zod en un tipo de TypeScript
+3. aca inicializo el formulario
+const { register, handleSubmit, setError, formState: { errors, isSubmitting } } =
+  useForm<FormFields>({
+    resolver: zodResolver(schema),
+    defaultValues: {
+      first_name: "",
+      last_name: "",
+      birth_year: new Date().getFullYear(),
+      description: "",
+      image: "",
+      email: "",
+    },
+  });
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. para enviar el formulario uso onsummit
+5. hago el formulario en JSX
